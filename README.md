@@ -1,6 +1,8 @@
 # exercicio1_hands-on
 Exercício feito em sala, hands-on.
 
+minhas alterações!!!!!!!!!!!!!!!
+
 Veja o arquivo: exercicio.c
 
 ## Descrição do Exercício
