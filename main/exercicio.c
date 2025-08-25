@@ -6,12 +6,17 @@
 #include "freertos/queue.h"
 #include "freertos/semphr.h"
 
+// usados para sincronizar o acesso dos consumidores.
 SemaphoreHandle_t xBinarySemaphore1 = NULL;
 SemaphoreHandle_t xBinarySemaphore2 = NULL;
+
+//fila de inteiros onde os valores são passados do produtor para os consumidores.
 QueueHandle_t xQueue = NULL;
 
 void Task1(void *pvParameters)
 {
+    // Task1 → produtora: gera valores inteiros sequenciais e coloca na fila.
+
     int value = 0;
     int vez = 1; // alterna entre semáforos
     while (1) 
@@ -37,6 +42,8 @@ void Task2(void *pvParameters)
 {
     while (1) 
     {
+        //Task2 → consumidora: retira valores da fila, mas só quando o semáforo 1 é liberado.
+
         if(xSemaphoreTake(xBinarySemaphore1, portMAX_DELAY) == pdTRUE) 
         {
             int value;
@@ -53,6 +60,8 @@ void Task3(void *pvParameters)
 {
     while (1) 
     {
+        //Task3 → consumidora: retira valores da fila, mas só quando o semáforo 2 é liberado.
+
         if(xSemaphoreTake(xBinarySemaphore2, portMAX_DELAY) == pdTRUE) 
         {
             int value;
